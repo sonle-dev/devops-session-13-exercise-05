@@ -1,0 +1,12 @@
+services:
+  # Đóng vai một microservice có /metrics. Dùng node-exporter cho nhẹ.
+  service:
+    image: prom/node-exporter:latest
+  pushgateway:
+    image: prom/pushgateway:latest
+  prometheus:
+    image: prom/prometheus:latest
+    ports:
+      - "127.0.0.1:9195:9090"
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro

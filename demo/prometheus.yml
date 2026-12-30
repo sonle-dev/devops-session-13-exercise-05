@@ -1,0 +1,16 @@
+global:
+  scrape_interval: 5s
+
+scrape_configs:
+  # Không ghi địa chỉ của container nào: hỏi DNS của Docker 5 giây một lần
+  - job_name: 'service'
+    dns_sd_configs:
+      - names: ['service']
+        type: A
+        port: 9100
+        refresh_interval: 5s
+
+  - job_name: 'pushgateway'
+    honor_labels: true
+    static_configs:
+      - targets: ['pushgateway:9091']

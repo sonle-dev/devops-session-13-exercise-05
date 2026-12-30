@@ -1,0 +1,17 @@
+== 1. Auto-scaling: không sửa cấu hình, không restart Prometheus
+2 container -> Prometheus thấy 2 target sau 9 giây
+6 container -> Prometheus thấy 6 target sau 11 giây
+1 container -> Prometheus thấy 1 target sau 3 giây
+== 2. Cronjob chạy xong rồi tắt, đẩy kết quả qua Pushgateway
+Container cronjob đã bị xóa.
+backup_records{job="backup-dem"} => 1234 @[1798617995.483]
+== 3. Điểm yếu của Pushgateway: số cũ nằm lại, up không nói gì về cronjob
+tuổi dữ liệu (giây): {job="backup-dem"} => 16.210000038146973 @[1798618008.21]
+up{instance="pushgateway:9091", job="pushgateway"} => 1 @[1798618008.925]
+== 4. Một service chết: Pull thấy ngay qua up
+up{instance="172.20.0.3:9100", job="service"} => 0 @[1798618017.634]
+== 5. Cú pháp mẫu Eureka / Consul / Kubernetes
+Checking /c.yml
+ SUCCESS: /c.yml is valid prometheus config file syntax
+
+== PASS
